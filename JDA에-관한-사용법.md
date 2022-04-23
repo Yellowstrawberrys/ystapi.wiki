@@ -6,7 +6,7 @@ JDABuilder builder = JDABuilder.createDefault("토큰");
 JDA jda = builder.build();
 ```
 <br/>
-2. 새로운 클래스를 생성해줍니다, 그런후 implements SlashCommandHandler를 해줍니다. 그 클래스에 관한 기본 속성을 채워 놓읍니다<br/>
+2. 새로운 클래스를 생성해줍니다, 그런후 implements SlashCommandHandler를 해줍니다. 그 클래스에 관한 기본 속성을 채워 놓읍니다. <br/>
 ```java
 public class command implements SlashCommandHandler{
     @Override
@@ -16,8 +16,9 @@ public class command implements SlashCommandHandler{
 
     @Override
     public String description() {
-        return "Give pong!";
+        return "Reply pong!";
     }
+
     @Override
     public void onCalled(SlashCommandInteractionEvent event, String args, MessageChannel messageChannel) {
         event.reply("pong!").queue();

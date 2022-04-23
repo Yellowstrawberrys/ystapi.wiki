@@ -6,7 +6,28 @@ JDABuilder builder = JDABuilder.createDefault("토큰")
 JDA jda = builder.build();
 ```
 <br/>
-2. YSTBuilder에 jda를 넣어, YSTBuilder를 만들어줍니다<br/>
+2. 새로운 클래스를 생성해줍니다, 그런후 implements SlashCommandHandler를 해줍니다. 그 클래스에 관한 기본 속성을 채워 놓읍니다
 ```
-YSTBuilder ystbuilder = new YSTBuilder(jda);
+public class command implements SlashCommandHandler{
+    @Override
+    public String name() {
+        return "ping";
+    }
+
+    @Override
+    public String description() {
+        return "Give pong!";
+    }
+    @Override
+    public void onCalled(SlashCommandInteractionEvent event, String args, MessageChannel messageChannel) {
+        event.reply("pong!").queue();
+    }
+}
+```
+<br/>
+3. YSTBuilder를 jda를 넣어 생성해주고, `addCommand(class...)`로 커맨드를 추가해줍니다. +빌드까지 해줍니다
+```
+YSTBuilder ystBuilder = new YSTBuilder(jda);
+ystBuilder.addCommand(new command());
+ystBuilder.build();
 ```

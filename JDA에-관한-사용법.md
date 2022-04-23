@@ -2,9 +2,9 @@
 
 1. JDA 기본으로 봇을 생성해준다 <br/>
 ```java
-JDABuilder builder = JDABuilder.createDefault("토큰")
+JDABuilder builder = JDABuilder.createDefault("토큰");
 JDA jda = builder.build();
-```
+```<br/>
 <br/>
 2. 새로운 클래스를 생성해줍니다, 그런후 implements SlashCommandHandler를 해줍니다. 그 클래스에 관한 기본 속성을 채워 놓읍니다<br/>
 ```java

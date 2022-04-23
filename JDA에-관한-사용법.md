@@ -28,6 +28,7 @@ public class command implements SlashCommandHandler{
 ```
 <br/>
 3. YSTBuilder를 jda를 넣어 생성해주고, addCommand(class...)로 커맨드를 추가해줍니다. +빌드까지 해줍니다<br/>
+
 ```java
 YSTBuilder ystBuilder = new YSTBuilder(jda);
 ystBuilder.addCommand(new command());
